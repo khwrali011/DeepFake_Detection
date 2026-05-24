@@ -1,0 +1,111 @@
+(env) PS C:\Users\USER\Desktop> python .\svm_train.py
+================================================================================
+ASVspoof2019 LA  —  SVM Baseline Training
+================================================================================
+Kernel:         rbf
+C:              1.0
+Gamma:          scale
+Class weight:   balanced
+Feature dim:    160  (mean + std over time, 80 mel bins)
+Train protocol: C:\Users\USER\Desktop\LA\ASVspoof2019_LA_cm_protocols\ASVspoof2019.LA.cm.train.trn.txt
+Dev protocol:   C:\Users\USER\Desktop\LA\ASVspoof2019_LA_cm_protocols\ASVspoof2019.LA.cm.dev.trl.txt
+Train audio:    C:\Users\USER\Desktop\LA\ASVspoof2019_LA_train\flac
+Dev audio:      C:\Users\USER\Desktop\LA\ASVspoof2019_LA_dev\flac
+================================================================================
+Train total:    25380
+Train spoof:    22800
+Train bonafide: 2580
+Train spoof/bonafide ratio: 8.84
+--------------------------------------------------------------------------------
+Dev total:    24844
+Dev spoof:    22296
+Dev bonafide: 2548
+Dev spoof/bonafide ratio: 8.75
+--------------------------------------------------------------------------------
+Extracting train features …
+Train features: 100%|████████████████████████████████████████████████████████████████████████████████████████████████| 25380/25380 [05:20<00:00, 79.15it/s]
+Extracting dev features …
+Dev features: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████| 24844/24844 [05:21<00:00, 77.35it/s]
+X_train shape: (25380, 160)
+X_dev   shape: (24844, 160)
+--------------------------------------------------------------------------------
+Training SVM …
+......*...*
+optimization finished, #iter = 9069
+obj = -2583.857080, rho = 0.613717
+nSV = 4436, nBSV = 3315
+Total nSV = 4436
+......*...*
+optimization finished, #iter = 9001
+obj = -2556.750439, rho = 0.690079
+nSV = 4377, nBSV = 3262
+Total nSV = 4377
+......*...*
+optimization finished, #iter = 9335
+obj = -2612.545843, rho = 0.646674
+nSV = 4455, nBSV = 3292
+Total nSV = 4455
+......*...*
+optimization finished, #iter = 9255
+obj = -2567.641304, rho = 0.583398
+nSV = 4404, nBSV = 3259
+Total nSV = 4404
+......*...*
+optimization finished, #iter = 9082
+obj = -2592.357230, rho = 0.616800
+nSV = 4424, nBSV = 3274
+Total nSV = 4424
+.......*...*
+optimization finished, #iter = 10542
+obj = -3013.351495, rho = -0.585785
+nSV = 5130, nBSV = 3833
+Total nSV = 5130
+[LibSVM]SVM training complete.
+--------------------------------------------------------------------------------
+
+Train Results
+--------------------------------------------------------------------------------
+Raw total err:         1.93%
+Raw spoof err:         2.07%
+Raw bonafide err:      0.66%
+Raw balanced err:      1.36%
+EER:                   1.24%
+
+Tuned threshold:       0.266906
+Tuned total err:       1.29%
+Tuned spoof err:       1.33%
+Tuned bonafide err:    0.97%
+Tuned balanced err:    1.15%
+--------------------------------------------------------------------------------
+
+Dev Results
+--------------------------------------------------------------------------------
+Raw total err:         8.13%
+Raw spoof err:         3.16%
+Raw bonafide err:      51.69%
+Raw balanced err:      27.42%
+EER:                   21.47%
+
+Tuned threshold:       0.007565
+Tuned total err:       17.61%
+Tuned spoof err:       16.67%
+Tuned bonafide err:    25.82%
+Tuned balanced err:    21.25%
+--------------------------------------------------------------------------------
+================================================================================
+Final Summary
+================================================================================
+Train EER:                   1.24%
+Train balanced err:          1.36%
+
+Dev EER:                     21.47%
+Dev balanced err (raw):      27.42%
+Dev balanced err (tuned):    21.25%
+Dev tuned threshold:         0.007565
+
+Raw balanced train/dev gap:  26.06%
+Tuned balanced train/dev gap:20.10%
+================================================================================
+Model saved to: best_asvspoof2019_la_svm.joblib
+================================================================================
+(env) PS C:\Users\USER\Desktop>

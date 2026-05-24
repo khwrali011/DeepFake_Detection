@@ -1,0 +1,41 @@
+========================================================================
+AASIST  ·  ASVspoof-2019 LA  ·  device=cuda
+physical_batch=6  grad_accum=4  effective_batch=24
+pool=(8×8)  gat_dim=(16→8)
+========================================================================
+[Train] total= 25380  bona= 2580  spoof= 22800  ratio=8.8
+[Dev  ] total= 24844  bona= 2548  spoof= 22296  ratio=8.8
+C:\Users\USER\Desktop\env\Lib\site-packages\torch\nn\modules\module.py:1326: UserWarning: expandable_segments not supported on this platform (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\c10/cuda/CUDAAllocatorConfig.h:28.)
+  return t.to(
+Parameters: 49,486
+------------------------------------------------------------------------
+C:\Users\USER\Desktop\aasist_train.py:684: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler    = torch.cuda.amp.GradScaler(enabled=(DEVICE == "cuda"))
+Train 001:   0%|                                                                                                                                                                       | 0/4230 [00:00<?, ?it/s]C:\Users\USER\Desktop\aasist_train.py:533: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=(DEVICE == "cuda")):
+Train 001:  16%|███████████████████████▎                                                                                                                    Train 001:  16%|██████████████▌                                                                          | 694/4230 [16:12<1:27:10,  1.48s/it, loss=0.9334] Dev 001:   0%|                                                                                                                    | 0/2071 [00:00<?, ?it/s]C:\Users\USER\Desktop\aasist_train.py:584: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast(enabled=(DEVICE == "cuda")):
+Ep 001/5 [7923s]  train_loss=0.4145  bal_acc=79.9%  dev_loss=0.2200  dev_EER=6.94%  lr=9.76e-05
+  ★ best EER=6.94%  → best_aasist_eer.pt
+Train 002:   5%|███████▎                                                                                                       Train 002:   5%|███                                                         | 218/4230 [04:54<1:31:59,  1.38s/it, loss=0.1521] Train 002:   5%|███                                                         | 219/4230 [04:54<1:31:12,  1.Train 002:   5%|██▋                                                  | 219/4230 [04:55<1:31:12,  1.36s/it, lEp 002/5 [7467s]  train_loss=0.2447  bal_acc=91.1%  dev_loss=0.1544  dev_EER=7.20%  lr=9.05e-05
+Ep 003/5 [7420s]  train_loss=0.1865  bal_acc=94.0%  dev_loss=0.3199  dev_EER=3.03%  lr=7.96e-05
+  ★ best EER=3.03%  → best_aasist_eer.pt
+Ep 004/5 [7406s]  train_loss=0.1566  bal_acc=94.9%  dev_loss=0.0896  dev_EER=4.91%  lr=6.58e-05
+Ep 005/5 [7442s]  train_loss=0.1341  bal_acc=95.9%  dev_loss=0.0653  dev_EER=3.16%  lr=5.05e-05
+========================================================================
+Training done.  Best dev EER: 3.03%  (epoch 3)
+========================================================================
+
+Running EVAL set with best model ...
+[Eval ] total= 71237  bona= 7355  spoof= 63882  ratio=8.7
+C:\Users\USER\Desktop\aasist_train.py:614: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(path, map_location=DEVICE)
+  Loaded best_aasist_eer.pt  (epoch 3, EER=3.03%)
+========================================================================
+Eval EER : 4.60%
+Scores   : scores\eval_best.txt
+========================================================================
+
+For official min t-DCF, run the ASVspoof evaluation scripts from
+https://github.com/clovaai/aasist  against  scores/eval_best.txt
+(env) PS C:\Users\USER\Desktop>

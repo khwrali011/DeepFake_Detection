@@ -1,0 +1,248 @@
+(env) PS C:\Users\USER\Desktop> python .\cnn_train.py
+================================================================================
+ASVspoof2019 LA CNN Training
+================================================================================
+Device:         cuda
+Batch size:     32
+num_workers:    0
+LR:             0.0001
+Weight decay:   0.0003
+Label smoothing:0.05
+Train protocol: C:\Users\USER\Desktop\LA\ASVspoof2019_LA_cm_protocols\ASVspoof2019.LA.cm.train.trn.txt
+Dev protocol:   C:\Users\USER\Desktop\LA\ASVspoof2019_LA_cm_protocols\ASVspoof2019.LA.cm.dev.trl.txt
+Train audio:    C:\Users\USER\Desktop\LA\ASVspoof2019_LA_train\flac
+Dev audio:      C:\Users\USER\Desktop\LA\ASVspoof2019_LA_dev\flac
+================================================================================
+Train total:    25380
+Train spoof:    22800
+Train bonafide: 2580
+Train spoof/bonafide ratio: 8.84
+--------------------------------------------------------------------------------
+Dev total:    24844
+Dev spoof:    22296
+Dev bonafide: 2548
+Dev spoof/bonafide ratio: 8.75
+--------------------------------------------------------------------------------
+Class counts:
+spoof count:    22800
+bonafide count: 2580
+--------------------------------------------------------------------------------
+C:\Users\USER\Desktop\cnn_train.py:818: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.
+  scaler = torch.cuda.amp.GradScaler(
+Train Epoch 1:   0%|                                                                                                               | 0/793 [00:00<?, ?it/s]C:\Users\USER\Desktop\cnn_train.py:527: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with torch.cuda.amp.autocast():
+Train Epoch 1: 100%|█████████████████████████████████████████████████████████████| 793/793 [05:57<00:00,  2.22it/s, bal_err=10.81%, err=9.65%, loss=0.3037]
+
+Eval Epoch 1: 100%|████████████████████████████████████████████████████| 777/777 [02:56<00:00,  4.39it/s, bal_err=15.07%, batch_err=0.00%, total_err=3.46%]
+
+Threshold-tuned dev metrics:
+Best threshold:        0.104533
+Tuned total err:       5.54%
+Tuned spoof err:       5.30%
+Tuned bonafide err:    7.65%
+Tuned balanced err:    6.47%
+
+--------------------------------------------------------------------------------
+Epoch 001 Summary
+--------------------------------------------------------------------------------
+Train loss:              0.3037
+Train total err:         9.65%
+Train spoof err:         8.46%
+Train bonafide err:      13.16%
+Train balanced err:      10.81%
+
+Dev loss:                0.1951
+Raw dev total err:       3.46%
+Raw dev spoof err:       0.46%
+Raw dev bonafide err:    29.67%
+Raw dev balanced err:    15.07%
+Dev EER:                 6.60%
+
+Tuned threshold:         0.104533
+Tuned dev total err:     5.54%
+Tuned dev spoof err:     5.30%
+Tuned dev bonafide err:  7.65%
+Tuned dev balanced err:  6.47%
+
+Raw balanced train/dev gap:   4.26%
+Tuned balanced train/dev gap: -4.33%
+Current LR:                   0.00009055
+--------------------------------------------------------------------------------
+Saved best model:        best_asvspoof2019_la_cnn_by_eer.pt
+Best epoch:              1
+Best dev EER:            6.60%
+Best tuned balanced err: 6.47%
+Best tuned threshold:    0.104533
+Train Epoch 2: 100%|██████████████████████████████████████████████████████████████| 793/793 [05:42<00:00,  2.31it/s, bal_err=2.48%, err=1.77%, loss=0.1688]
+
+Eval Epoch 2: 100%|█████████████████████████████████████████████████████| 777/777 [02:42<00:00,  4.77it/s, bal_err=6.34%, batch_err=0.00%, total_err=1.52%]
+
+Threshold-tuned dev metrics:
+Best threshold:        0.122826
+Tuned total err:       3.21%
+Tuned spoof err:       3.25%
+Tuned bonafide err:    2.90%
+Tuned balanced err:    3.08%
+
+--------------------------------------------------------------------------------
+Epoch 002 Summary
+--------------------------------------------------------------------------------
+Train loss:              0.1688
+Train total err:         1.77%
+Train spoof err:         1.04%
+Train bonafide err:      3.92%
+Train balanced err:      2.48%
+
+Dev loss:                0.1548
+Raw dev total err:       1.52%
+Raw dev spoof err:       0.28%
+Raw dev bonafide err:    12.40%
+Raw dev balanced err:    6.34%
+Dev EER:                 3.14%
+
+Tuned threshold:         0.122826
+Tuned dev total err:     3.21%
+Tuned dev spoof err:     3.25%
+Tuned dev bonafide err:  2.90%
+Tuned dev balanced err:  3.08%
+
+Raw balanced train/dev gap:   3.86%
+Tuned balanced train/dev gap: 0.59%
+Current LR:                   0.00006580
+--------------------------------------------------------------------------------
+Saved best model:        best_asvspoof2019_la_cnn_by_eer.pt
+Best epoch:              2
+Best dev EER:            3.14%
+Best tuned balanced err: 3.08%
+Best tuned threshold:    0.122826
+Train Epoch 3: 100%|██████████████████████████████████████████████████████████████| 793/793 [05:37<00:00,  2.35it/s, bal_err=1.37%, err=0.99%, loss=0.1542]
+
+Eval Epoch 3: 100%|█████████████████████████████████████████████████████| 777/777 [02:43<00:00,  4.74it/s, bal_err=9.61%, batch_err=0.00%, total_err=2.06%]
+
+Threshold-tuned dev metrics:
+Best threshold:        0.098355
+Tuned total err:       1.88%
+Tuned spoof err:       1.65%
+Tuned bonafide err:    3.96%
+Tuned balanced err:    2.80%
+
+--------------------------------------------------------------------------------
+Epoch 003 Summary
+--------------------------------------------------------------------------------
+Train loss:              0.1542
+Train total err:         0.99%
+Train spoof err:         0.61%
+Train bonafide err:      2.13%
+Train balanced err:      1.37%
+
+Dev loss:                0.1606
+Raw dev total err:       2.06%
+Raw dev spoof err:       0.12%
+Raw dev bonafide err:    19.11%
+Raw dev balanced err:    9.61%
+Dev EER:                 2.87%
+
+Tuned threshold:         0.098355
+Tuned dev total err:     1.88%
+Tuned dev spoof err:     1.65%
+Tuned dev bonafide err:  3.96%
+Tuned dev balanced err:  2.80%
+
+Raw balanced train/dev gap:   8.25%
+Tuned balanced train/dev gap: 1.44%
+Current LR:                   0.00003520
+--------------------------------------------------------------------------------
+Saved best model:        best_asvspoof2019_la_cnn_by_eer.pt
+Best epoch:              3
+Best dev EER:            2.87%
+Best tuned balanced err: 2.80%
+Best tuned threshold:    0.098355
+Train Epoch 4: 100%|██████████████████████████████████████████████████████████████| 793/793 [05:33<00:00,  2.38it/s, bal_err=1.04%, err=0.71%, loss=0.1475]
+
+Eval Epoch 4: 100%|████████████████████████████████████████████████████| 777/777 [02:42<00:00,  4.78it/s, bal_err=10.83%, batch_err=0.00%, total_err=2.27%]
+
+Threshold-tuned dev metrics:
+Best threshold:        0.057741
+Tuned total err:       2.58%
+Tuned spoof err:       2.50%
+Tuned bonafide err:    3.22%
+Tuned balanced err:    2.86%
+
+--------------------------------------------------------------------------------
+Epoch 004 Summary
+--------------------------------------------------------------------------------
+Train loss:              0.1475
+Train total err:         0.71%
+Train spoof err:         0.37%
+Train bonafide err:      1.72%
+Train balanced err:      1.04%
+
+Dev loss:                0.1696
+Raw dev total err:       2.27%
+Raw dev spoof err:       0.07%
+Raw dev bonafide err:    21.59%
+Raw dev balanced err:    10.83%
+Dev EER:                 3.02%
+
+Tuned threshold:         0.057741
+Tuned dev total err:     2.58%
+Tuned dev spoof err:     2.50%
+Tuned dev bonafide err:  3.22%
+Tuned dev balanced err:  2.86%
+
+Raw balanced train/dev gap:   9.78%
+Tuned balanced train/dev gap: 1.82%
+Current LR:                   0.00001045
+--------------------------------------------------------------------------------
+No EER improvement for 1/12 epochs.
+Train Epoch 5: 100%|██████████████████████████████████████████████████████████████| 793/793 [05:32<00:00,  2.38it/s, bal_err=0.86%, err=0.57%, loss=0.1428]
+
+Eval Epoch 5: 100%|████████████████████████████████████████████████████| 777/777 [02:42<00:00,  4.77it/s, bal_err=12.86%, batch_err=0.00%, total_err=2.68%]
+
+Threshold-tuned dev metrics:
+Best threshold:        0.048595
+Tuned total err:       1.97%
+Tuned spoof err:       1.88%
+Tuned bonafide err:    2.79%
+Tuned balanced err:    2.33%
+
+--------------------------------------------------------------------------------
+Epoch 005 Summary
+--------------------------------------------------------------------------------
+Train loss:              0.1428
+Train total err:         0.57%
+Train spoof err:         0.28%
+Train bonafide err:      1.44%
+Train balanced err:      0.86%
+
+Dev loss:                0.1746
+Raw dev total err:       2.68%
+Raw dev spoof err:       0.06%
+Raw dev bonafide err:    25.67%
+Raw dev balanced err:    12.86%
+Dev EER:                 2.39%
+
+Tuned threshold:         0.048595
+Tuned dev total err:     1.97%
+Tuned dev spoof err:     1.88%
+Tuned dev bonafide err:  2.79%
+Tuned dev balanced err:  2.33%
+
+Raw balanced train/dev gap:   12.01%
+Tuned balanced train/dev gap: 1.48%
+Current LR:                   0.00000100
+--------------------------------------------------------------------------------
+Saved best model:        best_asvspoof2019_la_cnn_by_eer.pt
+Best epoch:              5
+Best dev EER:            2.39%
+Best tuned balanced err: 2.33%
+Best tuned threshold:    0.048595
+================================================================================
+Training complete.
+Best epoch:              5
+Best dev EER:            2.39%
+Best tuned balanced err: 2.33%
+Best model path:         best_asvspoof2019_la_cnn_by_eer.pt
+Last model path:         last_asvspoof2019_la_cnn.pt
+================================================================================
+(env) PS C:\Users\USER\Desktop>
