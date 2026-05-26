@@ -111,7 +111,7 @@ class ASVDataset(Dataset):
 # LCNN (MFM)
 # ============================================================
 
-class MFM(nn.Module):
+class MFM(nn.Module): # Max-Feature-Map
     def __init__(self, in_ch, out_ch, k=3, s=1, p=1):
         super().__init__()
         self.conv = nn.Conv2d(in_ch, out_ch * 2, k, s, p)

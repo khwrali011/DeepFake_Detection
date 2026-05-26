@@ -385,7 +385,7 @@ def build_svm():
     svm = Pipeline([
         ("scaler", StandardScaler()),
         ("svc", SVC(
-            kernel       = SVM_KERNEL,
+            kernel       = SVM_KERNEL, # Radius-based kernel (non-linear decision boundary)
             C            = SVM_C,
             gamma        = SVM_GAMMA,
             class_weight = SVM_CLASS_WEIGHT,

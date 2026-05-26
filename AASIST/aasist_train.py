@@ -286,12 +286,12 @@ class SincConv(nn.Module):
         self.min_band_hz  = min_band_hz
 
         low  = 30.0
-        high = sample_rate / 2 - (min_low_hz + min_band_hz)
+        high = sample_rate / 2 - (min_low_hz + min_band_hz)  # Nyquist limit minus max filter width
         mel  = np.linspace(self._to_mel(low), self._to_mel(high), out_channels + 1)
         hz   = self._to_hz(mel)
 
-        self.low_hz_  = nn.Parameter(torch.Tensor(hz[:-1]).view(-1, 1))
-        self.band_hz_ = nn.Parameter(torch.Tensor(np.diff(hz)).view(-1, 1))
+        self.low_hz_  = nn.Parameter(torch.Tensor(hz[:-1]).view(-1, 1)) # Learnable low cutoff frequencies
+        self.band_hz_ = nn.Parameter(torch.Tensor(np.diff(hz)).view(-1, 1)) # Learnable bandwidths
 
         n_lin = torch.linspace(0, (kernel_size - 1) / 2,
                                steps=int(kernel_size // 2))
@@ -464,7 +464,7 @@ class AASIST(nn.Module):
         # ── encode ───────────────────────────────────────────
         x = self.encoder(x)         # (B, C, H, W)
         x = self.adapt_pool(x)      # (B, C, pool_h, pool_w)
-        B, C, H, W = x.shape
+        B, C, H, W = x.shape        # H represents temporal dimension, W represents spectral dimension
 
         # ── build graph nodes ─────────────────────────────────
         gt = x.permute(0, 2, 1, 3).reshape(B, H, C * W)   # (B, H, C*W)  temporal
